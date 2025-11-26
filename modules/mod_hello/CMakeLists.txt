@@ -1,0 +1,1 @@
+AC_ADD_SCRIPT("mod_hello" "src/mod_hello.cpp")
