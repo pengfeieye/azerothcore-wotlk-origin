@@ -1,10 +1,10 @@
 #include "ScriptMgr.h"
 #include "Chat.h"
 
-class HelloCommand1 : public CommandScript
+class HelloCommand : public CommandScript
 {
 public:
-    HelloCommand1() : CommandScript("HelloCommand") {}
+    HelloCommand() : CommandScript("HelloCommand") {}
 
     std::vector<Acore::ChatCommands::ChatCommandBuilder> GetCommands() const override
     {
@@ -12,7 +12,7 @@ public:
 
         static ChatCommandTable cmds =
         {
-            ChatCommandBuilder("hello", HelloCommand1::HandleHello, SEC_PLAYER, Console::No)
+            ChatCommandBuilder("hello", HelloCommand::HandleHello, SEC_PLAYER, Console::No)
         };
         return cmds;
     }

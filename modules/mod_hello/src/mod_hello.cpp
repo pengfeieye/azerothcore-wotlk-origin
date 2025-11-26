@@ -1,6 +1,6 @@
-#include "HelloCommand.h"
+#include "hello.h"
 
 void Addmod_helloScripts()
 {
-    new HelloCommand1();
+    new HelloCommand();
 }
