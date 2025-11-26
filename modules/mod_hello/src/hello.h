@@ -1,6 +1,7 @@
 #include "ScriptMgr.h"
 #include "Chat.h"
 #include "Player.h"
+#include "Spell.h"
 
 class HelloCommand : public CommandScript
 {
@@ -52,5 +53,13 @@ public:
         {
             player->SetPower(POWER_MANA, player->GetMaxPower(POWER_MANA));  // 将法力恢复到最大
         }
+
+        // 如果技能有冷却时间，则将冷却时间设置为 0
+        //const SpellInfo* spellInfo = spell->GetSpellInfo();
+        //player->RemoveSpellCooldown(spellInfo->Id, true);
+        //if (spellInfo && spellInfo->GetRecoveryTime() > 0)
+        //{
+        //    player->RemoveSpellCooldown(spellInfo->Id, true);
+        //}
     }
 };
