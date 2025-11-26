@@ -53,7 +53,10 @@ public:
         {
             player->SetPower(POWER_MANA, player->GetMaxPower(POWER_MANA));  // 将法力恢复到最大
         }
+    }
 
+    void OnPlayerUpdate(Player* player, uint32 /*p_time*/)
+    {
         // 如果技能有冷却时间，则将冷却时间设置为 0
         //const SpellInfo* spellInfo = spell->GetSpellInfo();
         //player->RemoveSpellCooldown(spellInfo->Id, true);
@@ -61,5 +64,8 @@ public:
         //{
         //    player->RemoveSpellCooldown(spellInfo->Id, true);
         //}
+
+        // 将冷却时间减少一半
+        player->RemoveAllSpellCooldown();
     }
 };
